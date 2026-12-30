@@ -55,9 +55,19 @@ def syllabify(word):
                     current_syllable.insert(0, ch)
                 elif is_diphthong(ch + current_syllable[0]):
                     if len(current_syllable) > 1 and \
-                            current_syllable[1] == "ι":
-                        result.insert(0, current_syllable[1:])
-                        current_syllable = [ch, current_syllable[0]]
+                            base(current_syllable[1]).lower() == "ι":
+                        # The syllable being built starts with υι, so there
+                        # are three vowels in a row, such as αυι.
+                        before_vowel = len(current_syllable) == 2 and \
+                            result and is_vowel(result[0][0])
+                        if before_vowel and base(ch).lower() in "αη":
+                            # υι is a diphthong: με.μα.υῖ.α
+                            result.insert(0, current_syllable)
+                            current_syllable = [ch]
+                        else:
+                            # υι is not a diphthong: Δαυ.ίδ
+                            result.insert(0, current_syllable[1:])
+                            current_syllable = [ch, current_syllable[0]]
                     else:
                         current_syllable.insert(0, ch)
                 else:

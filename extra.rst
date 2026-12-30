@@ -140,6 +140,21 @@ True
 >>> syllabify("ευιλατευσαι")
 ['ευ', 'ι', 'λα', 'τευ', 'σαι']
 
+>>> display_word(syllabify("μεμαυῖα"))
+'με.μα.υῖ.α'
+
+>>> display_word(syllabify("πεπτηυῖαν"))
+'πε.πτη.υῖ.αν'
+
+>>> display_word(syllabify("Λευίτης"))
+'Λευ.ί.της'
+
+>>> display_word(syllabify("Δαυίδ"))
+'Δαυ.ίδ'
+
+>>> display_word(syllabify("εἰδυῖα"))
+'εἰ.δυῖ.α'
+
 >>> Accentuation.OXYTONE != Accentuation.PERISPOMENON
 True
 
