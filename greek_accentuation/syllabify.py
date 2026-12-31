@@ -314,9 +314,12 @@ def add_necessary_breathing(w, breathing=Breathing.SMOOTH):
     s = syllabify(w)
     o, n, c = onset_nucleus_coda(s[0])
     if o == "":
+        last_vowel = None
         for i, ch in enumerate(n):
             if base(ch).lower() in "αεηιουω":
                 last_vowel = i
+        if last_vowel is None:
+            return w
         if last_vowel > 0:
             pre = n[:last_vowel]
         else:
