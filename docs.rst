@@ -268,6 +268,9 @@ smooth breathing if necessary, effectively reversing `debreath`.
 >>> rebreath('hό')
 'ὅ'
 
+>>> rebreath('h')
+''
+
 
 You can find out the length of a syllable:
 
@@ -357,6 +360,15 @@ But it won't do it if not necessary:
 
 >>> add_necessary_breathing('θεός')
 'θεός'
+
+>>> add_necessary_breathing('h')
+'h'
+
+>>> add_necessary_breathing('')
+''
+
+>>> add_necessary_breathing('~')
+'~'
 
 
 Finally, there are two experimental functions ``morae`` and ``contonation``:
